@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary & Grammar Master - Global Success 8 & 9</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Lexend', sans-serif;
+    background: #0f172a;
+}
+
+.smooth-transition {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#home, #quiz, #result, #vocabView, #grammarView {
+    display: none;
+}
+
+#home {
+    display: block;
+}
+
+.btn-cyber {
+    position: relative;
+    top: 0;
+    box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+.btn-cyber:active {
+    top: 4px;
+    box-shadow: 0 0px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+@keyframes neonGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.neon-header {
+    background: linear-gradient(-45deg, #2563eb, #7c3aed, #db2777, #06b6d4);
+    background-size: 300% 300%;
+    animation: neonGlow 10s ease infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+.animate-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+.animate-pop {
+    animation: pop 0.25s ease-in-out;
+}
+</style>
+</head>
+
+<body class="text-slate-200 antialiased min-h-screen flex flex-col bg-[#0f172a]">
+
+    <header class="neon-header text-white py-14 px-4 text-center shadow-2xl relative border-b-4 border-indigo-500/30">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+        <h1 class="text-4xl md:text-6xl font-black tracking-widest drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)]">GLOBAL SUCCESS</h1>
+        <p class="mt-4 text-cyan-200 text-base md:text-lg font-bold tracking-wider max-w-xl mx-auto bg-slate-900/40 py-2 px-6 rounded-2xl backdrop-blur-md border border-white/10 shadow-lg">🎮 ĐẤU TRƯỜNG TỪ VỰNG & NGỮ PHÁP THÔNG MINH 8 & 9</p>
+    </header>
+
+    <div class="container mx-auto px-4 py-12 max-w-6xl flex-grow">
+
+        <section id="home">
+            <div class="flex justify-center gap-4 mb-10 max-w-md mx-auto bg-slate-900/60 p-2 rounded-2xl border border-slate-700/50 backdrop-blur-md">
+                <button id="tabGrade8" onclick="switchGrade(8)" class="flex-1 py-3 text-lg font-black rounded-xl smooth-transition bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg cursor-pointer">
+                    Khối Lớp 8
+                </button>
+                <button id="tabGrade9" onclick="switchGrade(9)" class="flex-1 py-3 text-lg font-black rounded-xl smooth-transition text-slate-400 hover:text-white cursor-pointer">
+                    Khối Lớp 9
+                </button>
+            </div>
+
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400 uppercase">CHỌN CHỦ ĐỀ THỬ THÁCH <span id="currentGradeLabel">LỚP 8</span></h2>
+                <p class="text-slate-400 text-sm mt-2 font-medium">Bấm vào từng thẻ Unit để luyện đấu từ vựng, hoặc xem nhanh Lý thuyết & Từ vựng ở các nút tính năng.</p>
+            </div>
+            
+            <div id="unitGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+        </section>
+
+        <section id="vocabView" class="max-w-4xl mx-auto">
+            <div class="bg-slate-800/80 rounded-[2.5rem] p-6 md:p-10 shadow-2xl border-2 border-slate-700/50 backdrop-blur-md smooth-transition">
+                <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-700/60 pb-5 mb-6 gap-4">
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button onclick="goHome()" class="p-2 bg-slate-900/80 hover:bg-slate-700 text-cyan-400 rounded-xl border border-slate-700 shadow smooth-transition cursor-pointer" title="Về trang chủ">
+                            🏠
+                        </button>
+                        <div class="bg-gradient-to-r from-purple-500 to-indigo-600 text-white px-5 py-2 rounded-xl font-black shadow-lg shadow-indigo-500/20 text-center whitespace-normal break-words" id="vocabViewTitle">DANH SÁCH TỪ VỰNG</div>
+                    </div>
+                    <button onclick="goHome()" class="text-xs font-bold text-slate-400 hover:text-cyan-400 bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-700/60 smooth-transition cursor-pointer w-full sm:w-auto text-center">Quay lại sảnh chờ</button>
+                </div>
+                
+                <div class="overflow-x-auto rounded-2xl border border-slate-700/60 shadow-inner bg-slate-900/40">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900/80 border-b border-slate-700 text-cyan-400 font-bold text-sm uppercase tracking-wider">
+                                <th class="p-4 pl-6">Tiếng Anh</th>
+                                <th class="p-4">Phiên âm</th>
+                                <th class="p-4 pr-6">Tiếng Việt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocabTableBody" class="text-slate-300 divide-y divide-slate-800">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="grammarView" class="max-w-4xl mx-auto">
+            <div class="bg-slate-800/80 rounded-[2.5rem] p-6 md:p-10 shadow-2xl border-2 border-slate-700/50 backdrop-blur-md smooth-transition">
+                <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-700/60 pb-5 mb-6 gap-4">
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button onclick="goHome()" class="p-2 bg-slate-900/80 hover:bg-slate-700 text-emerald-400 rounded-xl border border-slate-700 shadow smooth-transition cursor-pointer" title="Về trang chủ">
+                            🏠
+                        </button>
+                        <div class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white px-5 py-2 rounded-xl font-black shadow-lg shadow-emerald-500/20 text-center whitespace-normal break-words" id="grammarViewTitle">LÝ THUYẾT NGỮ PHÁP CHUYÊN SÂU</div>
+                    </div>
+                    <button onclick="goHome()" class="text-xs font-bold text-slate-400 hover:text-emerald-400 bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-700/60 smooth-transition cursor-pointer w-full sm:w-auto text-center">Quay lại sảnh chờ</button>
+                </div>
+                
+                <div class="overflow-x-auto rounded-2xl border border-slate-700/60 shadow-inner bg-slate-900/40 p-4 md:p-8 space-y-6 text-slate-300" id="grammarContentBody">
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="max-w-3xl mx-auto">
+            <div id="quizBox" class="bg-slate-800/80 rounded-[2.5rem] p-6 md:p-10 pb-0 md:pb-0 shadow-2xl border-2 border-slate-700/50 backdrop-blur-md smooth-transition overflow-hidden">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-center text-slate-300 font-bold text-base border-b border-slate-700/60 pb-5 mb-4 gap-4">
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <button onclick="goHome()" class="p-2 bg-slate-900/80 hover:bg-slate-700 text-cyan-400 rounded-xl border border-slate-700 shadow smooth-transition cursor-pointer" title="Về trang chủ">
+                            🏠
+                        </button>
+                        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-5 py-2 rounded-xl font-black shadow-lg shadow-indigo-500/20 text-center flex-1 sm:flex-none whitespace-normal break-words" id="unitTitle">UNIT 01</div>
+                    </div>
+                    <div class="flex items-center justify-center gap-1.5 text-amber-400 bg-amber-500/10 border border-amber-500/30 px-4 py-2 rounded-full font-black w-full sm:w-auto">⏰ <span id="time" class="font-mono">00:00</span></div>
+                    <div class="flex items-center justify-center gap-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-4 py-2 rounded-full font-black w-full sm:w-auto">⭐ Điểm: <span id="score">0</span></div>
+                </div>
+
+                <div class="w-full bg-slate-900/80 rounded-full h-4 mb-4 overflow-hidden p-0.5 border border-slate-700/50">
+                    <div id="bar" class="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 h-full w-0 rounded-full transition-all duration-500"></div>
+                </div>
+
+                <div id="quizUtils" class="flex justify-end gap-2 mb-4" style="display:none;">
+                    <button onclick="showAnswer()" class="text-xs font-bold text-slate-400 hover:text-cyan-400 bg-slate-900/50 px-3 py-1.5 rounded-lg border border-slate-700/60 smooth-transition cursor-pointer">💡 Gợi ý</button>
+                    <button onclick="restartQuiz()" class="text-xs font-bold text-slate-400 hover:text-rose-400 bg-slate-900/50 px-3 py-1.5 rounded-lg border border-slate-700/60 smooth-transition cursor-pointer">🔄 Làm lại</button>
+                </div>
+
+                <div id="modePanel" class="py-10 text-center">
+                    <h3 class="text-2xl font-black text-white mb-6">CHỌN PHƯƠNG THỨC THI ĐẤU</h3>
+                    <div class="flex flex-col sm:flex-row gap-5 max-w-md mx-auto">
+                        <button class="flex-1 py-4 px-6 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-2xl shadow-lg hover:shadow-blue-500/30 btn-cyber cursor-pointer text-base smooth-transition" onclick="startQuiz('en')">
+                            English ➜ Tiếng Việt
+                        </button>
+                        <button class="flex-1 py-4 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-2xl shadow-lg hover:shadow-emerald-500/30 btn-cyber cursor-pointer text-base smooth-transition" onclick="startQuiz('vi')">
+                            Tiếng Việt ➜ English
+                        </button>
+                    </div>
+                    <button class="mt-8 text-sm font-bold text-slate-400 hover:text-cyan-400 smooth-transition underline cursor-pointer" onclick="goHome()">Quay lại trang chủ</button>
+                </div>
+
+                <div id="playArea" style="display:none;" class="space-y-6">
+                    <div class="text-center py-2">
+                        <span class="text-xs font-black tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-4 py-1.5 rounded-full uppercase">TỪ CẦN DỊCH</span>
+                        
+                        <div class="flex items-center justify-center gap-3 mt-5 max-w-2xl mx-auto px-2">
+                            <h2 id="question" class="text-2xl md:text-4xl font-extrabold text-white tracking-wide drop-shadow whitespace-normal break-words">Question</h2>
+                            <button id="speakBtn" onclick="speakCurrentWord()" class="p-2 bg-slate-700/50 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400 rounded-xl border border-slate-600 smooth-transition shadow cursor-pointer text-lg md:text-2xl flex items-center justify-center transition-all" title="Nghe phát âm">
+                                🔊
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative max-w-xl mx-auto pb-4">
+                        <input id="answerInput" type="text" placeholder="Nhập câu trả lời của bạn..." class="w-full px-6 py-4 text-xl bg-slate-900 border-2 border-slate-700 rounded-2xl focus:border-cyan-400 focus:ring-4 focus:ring-cyan-400/20 transition-all outline-none text-center font-bold tracking-wide text-white placeholder-slate-500 shadow-inner" onkeypress="if(event.key === 'Enter') handleDuoAction()">
+                    </div>
+
+                    <div id="duoFooter" class="mt-8 -mx-6 -mb-2 md:-mx-10 p-6 md:px-10 py-6 bg-slate-900/90 rounded-b-[2.3rem] border-t border-slate-700/50 flex flex-col sm:flex-row justify-between items-center gap-4 transition-all duration-300">
+                        <div id="duoFeedback" class="flex items-center gap-4 text-left w-full sm:w-auto">
+                            <div id="duoIcon" class="text-3xl hidden bg-white/20 p-2 rounded-full w-12 h-12 flex items-center justify-center shadow-md"></div>
+                            <div>
+                                <div id="duoStatusText" class="font-black text-base md:text-lg tracking-wide whitespace-normal break-words"></div>
+                                <div id="duoCorrectAnswer" class="text-sm mt-1 hidden whitespace-normal break-words"></div>
+                            </div>
+                        </div>
+                        <button id="duoActionBtn" onclick="handleDuoAction()" class="w-full sm:w-auto px-10 py-4 bg-slate-700 text-slate-500 font-black rounded-xl text-base tracking-wider transition-all duration-200 uppercase cursor-not-allowed border-b-4 border-slate-800" disabled>
+                            Kiểm tra
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="max-w-2xl mx-auto">
+            <div class="bg-slate-800 rounded-[2.5rem] p-8 md:p-10 shadow-2xl border-2 border-slate-700/70 text-center">
+                <h1 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400 tracking-tight">HOÀN THÀNH THỬ THÁCH!</h1>
+                
+                <div class="grid grid-cols-3 gap-4 my-8 max-w-md mx-auto">
+                    <div class="bg-slate-900/60 p-4 rounded-2xl border border-slate-700">
+                        <span class="block text-xs text-slate-400 font-black uppercase">Tổng số câu</span>
+                        <span id="totalQuestion" class="text-3xl font-black text-white mt-1 block">0</span>
+                    </div>
+                    <div class="bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/30">
+                        <span class="block text-xs text-emerald-400 font-black uppercase">Chính xác</span>
+                        <span id="correct" class="text-3xl font-black text-emerald-400 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-rose-500/10 p-4 rounded-2xl border border-rose-500/30">
+                        <span class="block text-xs text-rose-400 font-black uppercase">Chưa đúng</span>
+                        <span id="wrong" class="text-3xl font-black text-rose-400 mt-1 block">0</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-cyan-500 to-blue-600 py-4 px-8 rounded-2xl max-w-xs mx-auto mb-8 text-white font-black text-xl shadow-lg">
+                    TỔNG ĐIỂM: <span id="finalScore" class="font-black text-3xl text-yellow-300">0</span>
+                </div>
+
+                <div class="max-w-[200px] mx-auto my-6 bg-slate-900 p-4 rounded-full border border-slate-700">
+                    <canvas id="chart"></canvas>
+                </div>
+
+                <button class="mt-6 px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-black text-lg rounded-2xl shadow-xl btn-cyber cursor-pointer smooth-transition" onclick="goHome()">
+                    QUAY VỀ SẢNH CHỜ
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center py-6 text-xs font-bold text-slate-500 border-t border-slate-800 bg-slate-900/40 mt-8 tracking-widest">
+        VOCABULARY & GRAMMAR MASTER © 2026 - POWERED BY ENG 8 & 9 GLOBAL SUCCESS
+    </footer>
+
+<script>
+let activeGrade = 8;
+let currentUnit = 1;
+let mode = "en";
+let timer = null;
+let second = 0;
+let score = 0;
+let current = 0;
+let quiz = [];
+let chart = null;
+let isChecked = false;
+
+const AudioGame = {
+    ctx: null,
+    init() {
+        if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    },
+    playClick() {
+        this.init();
+        let osc = this.ctx.createOscillator();
+        let gain = this.ctx.createGain();
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(500, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.005, this.ctx.currentTime + 0.08);
+        osc.start(); osc.stop(this.ctx.currentTime + 0.08);
+    },
+    playCorrect() {
+        this.init();
+        let now = this.ctx.currentTime;
+        let osc1 = this.ctx.createOscillator(); let gain1 = this.ctx.createGain();
+        osc1.connect(gain1); gain1.connect(this.ctx.destination);
+        osc1.type = 'triangle'; osc1.frequency.setValueAtTime(523.25, now);
+        gain1.gain.setValueAtTime(0.1, now); gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+        osc1.start(now); osc1.stop(now + 0.1);
+
+        let osc2 = this.ctx.createOscillator(); let gain2 = this.ctx.createGain();
+        osc2.connect(gain2); gain2.connect(this.ctx.destination);
+        osc2.type = 'triangle'; osc2.frequency.setValueAtTime(659.25, now + 0.08);
+        gain2.gain.setValueAtTime(0.1, now + 0.08); gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc2.start(now + 0.08); osc2.stop(now + 0.3);
+    },
+    playWrong() {
+        this.init();
+        let now = this.ctx.currentTime;
+        let osc = this.ctx.createOscillator(); let gain = this.ctx.createGain();
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+        gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now); osc.stop(now + 0.25);
+    }
+};
+
+const unitTitles = {
+    8: {
+        1: "Leisure Time", 2: "Countryside", 3: "Teenagers", 4: "Ethnic Groups",
+        5: "Traditions", 6: "Lifestyles", 7: "Wonders", 8: "Shopping",
+        9: "Festivals", 10: "Communication", 11: "Technology", 12: "Planets"
+    },
+    9: {
+        1: "Local Community", 2: "City Life", 3: "Healthy Living", 4: "Remembering Past",
+        5: "Our Wonders", 6: "Vietnamese Lifestyles", 7: "Natural World", 8: "Tourism",
+        9: "English World", 10: "Ecosystem & Space", 11: "Modern Technology", 12: "Future Careers"
+    }
+};
+
+// KHO DỮ LIỆU NGỮ PHÁP CHUYÊN SÂU (ĐẦY ĐỦ CẤU TRÚC + CÁCH DÙNG + VÍ DỤ PHÂN TÍCH)
+const grammarData = {
+    8: {
+        1: {
+            title: "Verbs of liking & disliking (Động từ chỉ sự yêu thích và căm ghét)",
+            sections: [
+                { subtitle: "1. Động từ + Gerund (V-ing) bắt buộc", text: "Các từ gồm: <b>fancy</b> (mến/thích), <b>detest</b> (căm ghét), <b>dislike</b> (không thích), <b>enjoy</b> (thưởng thức/thích thú), <b>mind</b> (ngại/phiền)." },
+                { subtitle: "2. Động từ + Gerund (V-ing) hoặc To-Infinitive (To V)", text: "Các từ gồm: <b>love, like, prefer, hate</b>. Khi đi với V-ing mang tính chất sở thích lâu dài, khi đi với To-V mang tính chất lựa chọn hoặc thói quen tại một thời điểm." },
+                { subtitle: "3. Công thức tổng quát", text: "Khẳng định: <b class='text-cyan-400'>S + verb (chỉ sở thích) + V-ing / To-V</b><br>Phủ định: <b class='text-cyan-400'>S + don't/doesn't + verb (chỉ sở thích) + V-ing / To-V</b>" }
+            ],
+            eg: "• I fancy assembling small DIY kits in my bedroom. (Tôi rất thích tự lắp ráp các bộ đồ mô hình nhỏ trong phòng ngủ.)<br>• She prefers to text rather than make a phone call. (Cô ấy thích nhắn tin hơn là thực hiện một cuộc gọi.)"
+        },
+        2: {
+            title: "Comparative Adverbs (So sánh hơn của Trạng từ)",
+            sections: [
+                { subtitle: "1. Trạng từ ngắn (Trạng từ có 1 âm tiết)", text: "Công thức: <b class='text-cyan-400'>S1 + V + Adv-er + than + S2/Pronoun</b>.<br>Ví dụ trạng từ ngắn: fast → faster, hard → harder, late → later, early → earlier (đặc biệt)." },
+                { subtitle: "2. Trạng từ dài (Trạng từ có từ 2 âm tiết trở lên, thường tận cùng là -ly)", text: "Công thức: <b class='text-cyan-400'>S1 + V + more + Adv + than + S2/Pronoun</b>.<br>Ví dụ trạng từ dài: beautifully → more beautifully, fluently → more fluently." },
+                { subtitle: "3. Các trường hợp ngoại lệ (Bất quy tắc)", text: "• well → <b>better</b><br>• badly → <b>worse</b><br>• far → <b>farther / further</b><br>• little → <b>less</b>" }
+            ],
+            eg: "• He can herd the cattle much faster than his elder brother. (Cậu ấy có thể chăn giữ gia súc nhanh hơn nhiều so với anh trai mình.)<br>• Now, farmers harvest their crops more efficiently thanks to combine harvesters. (Giờ đây, nông dân thu hoạch vụ mùa hiệu quả hơn nhờ vào máy gặt đập liên hợp.)"
+        },
+        3: {
+            title: "Simple Sentences & Compound Sentences (Câu đơn và Câu ghép)",
+            sections: [
+                { subtitle: "1. Câu đơn (Simple Sentences)", text: "Là câu chỉ chứa một mệnh đề độc lập, gồm có một chủ ngữ (hoặc chủ ngữ kép) và một vị ngữ (hoặc vị ngữ kép)." },
+                { subtitle: "2. Câu ghép (Compound Sentences)", text: "Là câu chứa từ hai mệnh đề độc lập trở lên, được nối với nhau bằng:<br>- Liên từ kết hợp (FANBOYS): <b>for, and, nor, but, or, yet, so</b> (phải có dấu phẩy trước liên từ).<br>- Trạng từ liên kết: <b>however</b> (tuy nhiên), <b>therefore</b> (vì vậy), <b>otherwise</b> (nếu không thì). Cấu trúc: <i>Mệnh đề 1; however, mệnh đề 2.</i>" }
+            ],
+            eg: "• [Câu đơn]: Teenagers suffer from peer pressure nowadays. (Giới trẻ ngày nay phải chịu áp lực đồng lứa.)<br>• [Câu ghép]: I am highly stressed out about the exam; therefore, I am taking a short rest. (Tôi đang cực kỳ căng thẳng về kỳ thi; vì vậy, tôi đang nghỉ ngơi một chút.)"
+        },
+        4: {
+            title: "Articles: A, An, The & No article (Mạo từ)",
+            sections: [
+                { subtitle: "1. Mạo từ bất định (A / An)", text: "Dùng trước danh từ số ít, đếm được khi được nhắc đến lần đầu tiên hoặc mang tính khái quát. 'An' dùng trước từ bắt đầu bằng 1 nguyên âm (u, e, o, a, i)." },
+                { subtitle: "2. Mạo từ xác định (The)", text: "Dùng trước danh từ khi cả người nói và người nghe đều biết rõ về đối tượng đó, hoặc vật đó là duy nhất (the Sun, the Moon), hoặc danh từ đã được nhắc tới ở câu trước." },
+                { subtitle: "3. Không dùng mạo từ (No article - Ø)", text: "Áp dụng trước danh từ số nhiều đếm được hoặc danh từ không đếm được khi nói về bản chất chung chung; trước tên quốc gia, châu lục, các môn học, bữa ăn." }
+            ],
+            eg: "• We visited a stilt house in Ha Giang. The stilt house belongs to the Tay ethnic group. (Chúng tôi đã đến thăm một ngôi nhà sàn ở Hà Giang. Ngôi nhà sàn đó thuộc về nhóm dân tộc Tày.)<br>• Ø Livestock plays an important role in the highland economy. (Gia súc đóng vai trò quan trọng trong nền kinh tế vùng cao.)"
+        },
+        5: {
+            title: "Gerunds after Verbs / Prepositions (Danh động từ sau Động từ & Giới từ)",
+            sections: [
+                { subtitle: "1. Đứng sau các động từ diễn đạt chuỗi hành động", text: "Ví dụ: finish (hoàn thành), practice (luyện tập), avoid (tránh), postpone (trì hoãn), consider (xem xét)." },
+                { subtitle: "2. Đứng sau các giới từ và cụm từ đi kèm giới từ", text: "Tất cả các giới từ (<b>in, on, at, about, of, for, with, without...</b>) nếu đi với động từ thì động từ đó phải thêm -ing.<br>Cấu trúc quen thuộc: be interested in (thích), be fond of (mến), look forward to (mong đợi)." }
+            ],
+            eg: "• We are extremely interested in practicing table manners before the feast. (Chúng tôi cực kỳ hứng thú với việc thực hành các quy tắc ăn uống trước bữa đại tiệc.)<br>• They finished decorating the bamboo pole last night. (Họ đã hoàn thành việc trang trí cây nêu vào tối hôm qua.)"
+        },
+        6: {
+            title: "Present Simple for Future Status (Thì hiện tại đơn chỉ lịch trình tương lai)",
+            sections: [
+                { subtitle: "1. Cách dùng đặc biệt", text: "Thì hiện tại đơn được dùng để diễn tả các sự kiện, hành động xảy ra trong tương lai theo một thời khóa biểu, lịch trình cố định của hệ thống công cộng (tàu xe, máy bay, lịch chiếu phim, thời gian biểu trường học, lễ hội)." },
+                { subtitle: "2. Các động từ thường gặp", text: "start (bắt đầu), begin (bắt đầu), close (đóng cửa), open (mở cửa), leave (khởi hành), arrive (đến nơi)." }
+            ],
+            eg: "• The dynamic opening ceremony of the spring festival begins at 8:00 AM tomorrow. (Lễ khai mạc sôi động của lễ hội mùa xuân bắt đầu vào lúc 8 giờ sáng ngày mai.)<br>• Our online English training session starts next Monday. (Tiết học huấn luyện tiếng Anh trực tuyến của chúng ta bắt đầu vào thứ Hai tới.)"
+        },
+        7: {
+            title: "Complex Sentences with Adverbial Clauses of Time (Câu phức với Mệnh đề trạng ngữ chỉ thời gian)",
+            sections: [
+                { subtitle: "1. Định nghĩa câu phức", text: "Là câu gồm có một mệnh đề độc lập (mệnh đề chính) và ít nhất một mệnh đề phụ thuộc nối với nhau bằng liên từ phụ thuộc." },
+                { subtitle: "2. Mệnh đề trạng ngữ chỉ thời gian", text: "Được bắt đầu bằng các liên từ thời gian: <b>when</b> (khi), <b>while</b> (trong khi), <b>before</b> (trước khi), <b>after</b> (sau khi), <b>as soon as</b> (ngay sau khi).<br>Lưu ý quan trọng: Không dùng thì tương lai đơn (Will) bên trong mệnh đề chứa liên từ thời gian." }
+            ],
+            eg: "• As soon as the violent storm ends, we will join the local rescue team. (Ngay sau khi trận bão dữ dội kết thúc, chúng tôi sẽ tham gia vào đội cứu hộ địa phương.)<br>• Before the volcanic eruption occurred, authorities had evacuated all residents. (Trước khi sự phun trào núi lửa diễn ra, chính quyền đã sơ tán toàn bộ người dân.)"
+        },
+        8: {
+            title: "Adverbs of Frequency & Present Simple (Trạng từ tần suất và Thì hiện tại đơn)",
+            sections: [
+                { subtitle: "1. Các trạng từ tần suất thông dụng", text: "always (luôn luôn), usually (thường xuyên), often (thường), sometimes (đôi khi), rarely / seldom (hiếm khi), never (không bao giờ)." },
+                { subtitle: "2. Vị trí của trạng từ tần suất trong câu", text: "- Đứng <b>trước</b> động từ thường (S + Adv + V).<br>- Đứng <b>sau</b> động từ TO BE (S + TO BE + Adv).<br>- Đứng giữa trợ động từ và động từ chính." }
+            ],
+            eg: "• She rarely buys luxury items at a normal discount shop. (Cô ấy hiếm khi mua các mặt hàng xa xỉ tại một cửa hàng hạ giá thông thường.)<br>• Is the open-air farmers' market always crowded in the morning? (Có phải khu chợ nông sản ngoài trời luôn luôn đông đúc vào buổi sáng không?)"
+        },
+        9: {
+            title: "Past Continuous Tense (Thì Quá khứ tiếp diễn)",
+            sections: [
+                { subtitle: "1. Cấu trúc câu (Form)", text: "Khẳng định: <b class='text-cyan-400'>S + was/were + V-ing</b><br>Phủ định: <b class='text-cyan-400'>S + was/were + not + V-ing</b><br>Nghi vấn: <b class='text-cyan-400'>Was/Were + S + V-ing?</b> (I/He/She/It dùng <i>was</i>; You/We/They dùng <i>were</i>)." },
+                { subtitle: "2. Cách dùng cốt lõi", text: "- Diễn tả hành động đang xảy ra tại một thời điểm cụ thể, chính xác trong quá khứ.<br>- Diễn tả một hành động đang diễn ra trong quá khứ thì một hành động khác xen ngang vào (Hành động đang diễn ra dùng Quá khứ tiếp diễn, hành động xen vào dùng Quá khứ đơn; thường kết hợp với When/While)." }
+            ],
+            eg: "• We were sleeping peacefully when the massive earthquake shook our building. (Chúng tôi đang ngủ một cách yên bình thì trận động đất dữ dội làm rung lắc tòa nhà.)<br>• At 9 p.m. yesterday, rescue workers were still looking for victims. (Vào lúc 9 giờ tối qua, các nhân viên cứu hộ vẫn đang tìm kiếm các nạn nhân.)"
+        },
+        10: {
+            title: "Prepositions of Time & Place: In, On, At (Giới từ chỉ Thời gian & Nơi chốn)",
+            sections: [
+                { subtitle: "1. Giới từ chỉ thời gian", text: "• <b>AT</b>: Đi với giờ giấc cụ thể (at 7 o'clock), các dịp lễ (at Christmas), thời điểm ngắn (at night).<br>• <b>ON</b>: Đi với các ngày trong tuần (on Monday), ngày tháng cụ thể (on June 15th), ngày lễ có chữ 'day'.<br>• <b>IN</b>: Đi với các khoảng thời gian dài như tháng, năm, mùa, thế kỷ (in July, in 2026, in summer)." },
+                { subtitle: "2. Giới từ chỉ nơi chốn", text: "• <b>AT</b>: Tại một điểm cụ thể, địa chỉ chính xác (at home, at 45 Tran Hung Dao street).<br>• <b>ON</b>: Trên bề mặt phẳng, số tầng nhà, tên đường nói chung (on the table, on the 2nd floor, on High Street).<br>• <b>IN</b>: Bên trong một không gian kín, một quốc gia, thành phố lớn (in the room, in Hanoi, in Vietnam)." }
+            ],
+            eg: "• They successfully held a high-tech video conference at 9 p.m. on Tuesday. (Họ đã tổ chức thành công một cuộc họp trực tuyến công nghệ cao vào lúc 9 giờ tối ngày thứ Ba.)<br>• Is there an internet connection available in this remote mountainous village? (Liệu có kết nối mạng internet ở trong ngôi làng vùng núi hẻo lánh này không?)"
+        },
+        11: {
+            title: "Reported Speech: Statements (Câu gián tiếp với Câu trần thuật)",
+            sections: [
+                { subtitle: "1. Quy tắc lùi thì (Tense shifting)", text: "Khi chuyển từ câu trực tiếp sang gián tiếp, ta lùi một thì về quá khứ:<br>Hiện tại đơn → Quá khứ đơn | Hiện tại tiếp diễn → Quá khứ tiếp diễn | Can → Could | Will → Would." },
+                { subtitle: "2. Quy tắc đổi đại từ và trạng từ thời gian, nơi chốn", text: "• I → he / she | we → they | my → his / her<br>• here → there | this → that<br>• tomorrow → <b>the next day / the following day</b><br>• yesterday → <b>the day before / the previous day</b>" },
+                { subtitle: "3. Công thức", text: "<b class='text-cyan-400'>S + said (that) + S + Động từ đã lùi thì</b> hoặc <b class='text-cyan-400'>S + told + tân ngữ + (that) + S + Động từ lùi thì</b>" }
+            ],
+            eg: "• Trực tiếp: He said, 'I invent a new biometric application today.'<br>• Gián tiếp: → He said that he invented a new biometric application that day. (Anh ấy nói rằng anh ấy đã phát minh ra một ứng dụng sinh trắc học mới vào ngày hôm đó.)"
+        },
+        12: {
+            title: "Modal Verbs for Possibility: May, Might (Động từ khuyết thiếu chỉ khả năng)",
+            sections: [
+                { subtitle: "1. Ý nghĩa và cấu trúc", text: "Công thức: <b class='text-cyan-400'>S + may / might + V-inf (động từ nguyên mẫu không to)</b>.<br>Cả hai từ đều dùng để chỉ một sự việc có thể xảy ra ở hiện tại hoặc tương lai nhưng người nói không chắc chắn hoàn toàn." },
+                { subtitle: "2. Sự khác nhau giữa May và Might", text: "• <b>May</b>: Chỉ khả năng có mức độ chắc chắn cao hơn một chút (khoảng 50%).<br>• <b>Might</b>: Chỉ khả năng có mức độ chắc chắn thấp hơn, mơ hồ hơn (khoảng 30%). Thường dùng trong các giả định tình huống giả tưởng." }
+            ],
+            eg: "• There might be life on Mars, but scientists are still looking for tracks. (Có thể có sự sống trên sao Hỏa, nhưng các nhà khoa học vẫn đang tìm kiếm các dấu vết.)<br>• We may travel to Jupiter for a holiday in the distant future. (Chúng ta có thể sẽ đi du lịch đến sao Mộc trong tương lai xa.)"
+        }
+    },
+    9: {
+        1: {
+            title: "Question words before to-infinitive (Từ hỏi đứng trước động từ To-V)",
+            sections: [
+                { subtitle: "1. Cấu trúc câu và mục đích sử dụng", text: "Công thức: <b class='text-cyan-400'>S + V + Wh-word (who, what, where, when, how) + to-V</b>.<br>Được dùng để diễn tả một tình huống khó khăn, một sự băn khoăn, bối rối không biết nên làm hành động gì tiếp theo. Cấu trúc này viết gọn lại cho mệnh đề danh ngữ chứa từ khuyết thiếu 'should'." },
+                { subtitle: "2. Lưu ý đặc biệt", text: "Từ hỏi <b class='text-rose-400'>WHY không bao giờ được dùng</b> trong cấu trúc này. Không tồn tại cụm 'why to do'." }
+            ],
+            eg: "• The young artisan didn't know where to find the original high-quality clay. (Người nghệ nhân trẻ đã không biết phải tìm nguồn đất sét nguyên bản chất lượng cao ở đâu.)<br>• Could you tell me how to get on with the new delivery person? (Bạn có thể bảo tôi cách làm sao để hòa thuận với người giao hàng mới không?)"
+        },
+        2: {
+            title: "Phrasal Verbs (Cụm động từ nâng cao)",
+            sections: [
+                { subtitle: "1. Định nghĩa cụm động từ", text: "Là sự kết hợp giữa một Động từ chính (Verb) và một hoặc hai Giới từ / Trạng từ (Particles) tạo thành một nghĩa hoàn toàn mới, không thể dịch thô từng từ." },
+                { subtitle: "2. Cụm động từ có 2 giới từ thường gặp (Three-part phrasal verbs)", text: "• <b>cut down on</b>: cắt giảm (lượng tiêu thụ)<br>• <b>run out of</b>: hết, cạn kiệt nguồn cung<br>• <b>come down with</b>: bị đổ bệnh, mắc bệnh nhẹ<br>• <b>hang out with</b>: đi chơi, tụ tập với ai<br>• <b>get around</b>: di chuyển xung quanh" }
+            ],
+            eg: "• Our local community has run out of funds to clean up the polluted suburb. (Cộng đồng địa phương của chúng tôi đã cạn sạch quỹ để dọn dẹp vùng ngoại ô bị ô nhiễm.)<br>• You should cut down on the time you hang out with bad boys. (Bạn nên cắt giảm thời gian bạn đi chơi với những đứa trẻ hư.)"
+        },
+        3: {
+            title: "Modal Verbs in Conditional Sentences Type 1 (Động từ khuyết thiếu trong Câu điều kiện Loại 1)",
+            sections: [
+                { subtitle: "1. Nhắc lại câu điều kiện loại 1", text: "Dùng để diễn tả sự việc có thật, hoàn toàn có khả năng xảy ra ở hiện tại hoặc tương lai nếu có điều kiện đáp ứng." },
+                { subtitle: "2. Sử dụng Modal Verbs ở mệnh đề chính", text: "Thay vì dùng 'will/won't' như thông thường, ta có thể thay thế bằng các động từ khuyết thiếu để đổi sắc thái câu:<br>• <b>can / may</b>: chỉ khả năng, sự cho phép.<br>• <b>must / should / ought to</b>: đưa ra lời khuyên bắt buộc, khuyến nghị." },
+                { subtitle: "3. Công thức tổng quát", text: "<b class='text-cyan-400'>If + S + V (hiện tại đơn), S + can/must/should/may + V-inf</b>" }
+            ],
+            eg: "• If you have a strict deadline tomorrow, you must manage your time appropriately. (Nếu bạn có một hạn chót khắt khe vào ngày mai, bạn phải quản lý thời gian của mình một cách phù hợp.)<br>• If teenagers practice regularly, they can accomplish their goals easily. (Nếu giới trẻ luyện tập đều đặn, họ có thể đạt được mục tiêu một cách dễ dàng.)"
+        },
+        4: {
+            title: "Past Perfect Tense (Thì Quá khứ hoàn thành)",
+            sections: [
+                { subtitle: "1. Cấu trúc câu (Form)", text: "Khẳng định: <b class='text-cyan-400'>S + had + V-3/ed</b><br>Phủ định: <b class='text-cyan-400'>S + had + not (hadn't) + V-3/ed</b><br>Nghi vấn: <b class='text-cyan-400'>Had + S + V-3/ed?</b>" },
+                { subtitle: "2. Cách dùng và dấu hiệu nhận biết", text: "- Diễn tả một hành động xảy ra và kết thúc hoàn toàn <b class='text-emerald-400'>trước</b> một hành động khác trong quá khứ.<br>- Thường đi kèm với các từ nối: <b>by the time</b> (vào lúc), <b>before</b>, <b>after</b>.<br>Mẹo: Hành động xảy ra trước → Quá khứ hoàn thành. Hành động xảy ra sau → Quá khứ đơn." }
+            ],
+            eg: "• By the time we arrived at the ancient complex, the religious ceremony had already started. (Vào lúc chúng tôi đến quần thể cổ kính này, nghi lễ tôn giáo đã bắt đầu từ trước đó rồi.)<br>• The monument had been founded before generations of local residents observed the festival. (Tượng đài đã được thành lập trước khi các thế hệ người dân địa phương duy trì lễ hội này.)"
+        },
+        5: {
+            title: "Reported Speech: Questions (Câu gián tiếp dạng Câu hỏi)",
+            sections: [
+                { subtitle: "1. Dạng câu hỏi Có/Không (Yes / No Questions)", text: "Công thức: <b class='text-cyan-400'>S + asked + (O) + if / whether + S + Động từ lùi thì</b>.<br>Lưu ý: Bỏ trợ động từ do/does/did, chuyển câu hỏi thành câu trần thuật xuôi (không đảo ngữ)." },
+                { subtitle: "2. Dạng câu hỏi có từ hỏi (Wh- Questions)", text: "Công thức: <b class='text-cyan-400'>S + asked + (O) + Wh-word + S + Động từ lùi thì</b>.<br>Giữ nguyên từ hỏi (who, what, where, when, why, how) rồi viết chủ ngữ trước động từ lùi thì phía sau." }
+            ],
+            eg: "• Trực tiếp: 'Did you explore the deep coral reef yesterday?' the guide asked me.<br>• Gián tiếp: → The guide asked me if I had explored the deep coral reef the day before. (Người hướng dẫn hỏi tôi xem tôi đã khám phá rặng san hô sâu vào ngày hôm trước chưa.)"
+        },
+        6: {
+            title: "Double Comparatives: The more... the more... (So sánh kép: Càng... thì càng...)",
+            sections: [
+                { subtitle: "1. Bản chất cấu trúc", text: "Dùng để diễn tả mối quan hệ nguyên nhân - kết quả mang tính song hành: khi một sự thay đổi này diễn ra tăng tiến thì kéo theo một sự thay đổi khác tăng tiến theo." },
+                { subtitle: "2. Công thức chi tiết", text: "- Với tính từ/trạng từ ngắn: <b class='text-cyan-400'>The + Adj/Adv-er + S + V, the + Adj/Adv-er + S + V</b><br>- Với tính từ/trạng từ dài: <b class='text-cyan-400'>The more + Adj/Adv + S + V, the more + Adj/Adv + S + V</b>" }
+            ],
+            eg: "• The older generations are, the more they appreciate deep-rooted cultural traditions. (Các thế hệ càng lớn tuổi thì họ càng trân quý các truyền thống văn hóa đã ăn sâu bén rễ.)<br>• The more bustling city life is, the more independent young children tend to become. (Cuộc sống thành thị càng hối hả náo nhiệt, trẻ em có xu hướng càng trở nên độc lập hơn.)"
+        },
+        7: {
+            title: "Relative Clauses: Who, Whom, Which, That, Whose (Mệnh đề quan hệ)",
+            sections: [
+                { subtitle: "1. Các đại từ quan hệ cơ bản", text: "• <b>Who</b>: Thay thế cho danh từ chỉ người, đóng vai trò Chủ ngữ (Who + V).<br>• <b>Whom</b>: Thay thế cho danh từ chỉ người, đóng vai trò Tân ngữ (Whom + S + V).<br>• <b>Which</b>: Thay thế cho danh từ chỉ vật/sự vật, làm chủ ngữ hoặc tân ngữ.<br>• <b>That</b>: Có thể thay thế cho cả Who, Whom, Which trong mệnh đề xác định (không có dấu phẩy)." },
+                { subtitle: "2. Đại từ chỉ sở hữu (Whose)", text: "Thay thế cho tính từ sở hữu của người hoặc vật. Cấu trúc: <b>...Danh từ 1 + Whose + Danh từ 2 + V...</b>" }
+            ],
+            eg: "• The natural world which possesses high biodiversity must be protected urgently. (Thế giới tự nhiên cái mà sở hữu sự đa dạng sinh học cao cần phải được bảo vệ khẩn cấp.)<br>• The artisan whom you met at the pottery village is world-famous. (Người nghệ nhân mà bạn gặp ở làng gốm thì nổi tiếng khắp thế giới.)"
+        },
+        8: {
+            title: "Subject - Verb Agreement (Sự hòa hợp giữa Chủ ngữ và Động từ nâng cao)",
+            sections: [
+                { subtitle: "1. Nguyên tắc cốt lõi", text: "Chủ ngữ số ít đi với động từ số ít; Chủ ngữ số nhiều đi với động từ số nhiều." },
+                { subtitle: "2. Các quy tắc đặc biệt của lớp 9", text: "- Khi hai danh từ nối với nhau bằng cụm <b>as well as, along with, together with</b>: Động từ chia theo danh từ thứ nhất.<br>- Khi danh từ chỉ bộ sưu tập, tập hợp (The itinerary of..., The list of...): Động từ chia ở số ít vì nhấn mạnh vào danh từ trung tâm đứng trước giới từ 'of'." }
+            ],
+            eg: "• The detailed itinerary of our package holiday includes several world-famous destination sites. (Lịch trình chi tiết của kỳ nghỉ trọn gói của chúng ta bao gồm vài điểm đến nổi tiếng thế giới. Ở đây động từ chia theo 'itinerary' là số ít.)<br>• The tour guide along with the holidaymakers is wandering in the ancient town. (Người hướng dẫn viên cùng với những người đi nghỉ mát đang đi dạo trong khu phố cổ.)"
+        },
+        9: {
+            title: "Conditional Sentences Type 2 (Câu điều kiện Loại 2)",
+            sections: [
+                { subtitle: "1. Ý nghĩa sử dụng", text: "Dùng để diễn tả một điều kiện, giả định tưởng tượng hoàn toàn không có thật ở hiện tại, hoặc trái ngược hẳn với thực tế khách quan ở thời điểm hiện tại." },
+                { subtitle: "2. Cấu trúc câu (Form)", text: "Mệnh đề IF: <b class='text-cyan-400'>If + S + V-2/ed</b> (Lưu ý: Nếu động từ là TO BE, ta dùng <b>WERE</b> cho tất cả các ngôi chủ ngữ).<br>Mệnh đề chính: <b class='text-cyan-400'>S + would / could / might + V-inf (nguyên mẫu)</b>" }
+            ],
+            eg: "• If I were bilingual in English and French, I would apply for that international exchange student program immediately. (Nếu tôi nói được hai ngôn ngữ Anh và Pháp, tôi sẽ nộp đơn xin học chương trình trao đổi học sinh quốc tế đó ngay lập tức. Thực tế tôi không thành thạo hai thứ tiếng.)"
+        },
+        10: {
+            title: "Passive Voice (Thể bị động tổng quát)",
+            sections: [
+                { subtitle: "1. Mục đích dùng", text: "Nhấn mạnh vào đối tượng chịu tác động của hành động hoặc bản thân hành động đó, thay vì muốn nói tới chủ thể thực hiện hành động." },
+                { subtitle: "2. Cấu trúc tổng quát", text: "Câu chủ động: S + V + O<br>Câu bị động: <b class='text-cyan-400'>S (mới) + BE + V-3/ed + (by + O mới)</b>.<br>Động từ TO BE sẽ thay đổi hình thái tùy theo thì của câu gốc (is/am/are, was/were, have/has been, will be)." }
+            ],
+            eg: "• Active: Excessive use of chemical fertilizers harms the ecological balance.<br>• Passive: → The ecological balance is easily harmed by excessive use of chemical fertilizers. (Sự cân bằng sinh thái dễ dàng bị hủy hoại bởi việc sử dụng quá đà phân bón hóa học.)"
+        },
+        11: {
+            title: "Adjective Clauses / Relative Adverbs (Trạng từ quan hệ: Where, When, Why)",
+            sections: [
+                { subtitle: "1. Trạng từ chỉ nơi chốn (Where)", text: "Thay thế cho một trạng ngữ nơi chốn (in which, at which). Công thức: <b>...N (nơi chốn) + where + S + V...</b>" },
+                { subtitle: "2. Trạng từ chỉ thời gian (When)", text: "Thay thế cho trạng ngữ thời gian (on which, in which). Công thức: <b>...N (thời gian) + when + S + V...</b>" },
+                { subtitle: "3. Trạng từ chỉ lý do (Why)", text: "Thay thế cho cụm từ chỉ nguyên nhân (for which). Luôn đứng sau danh từ 'the reason'." }
+            ],
+            eg: "• This is the high-tech modern laboratory where the new 3D printer was successfully developed. (Đây là phòng thí nghiệm hiện đại công nghệ cao nơi mà chiếc máy in 3D mới đã được phát triển thành công.)<br>• Do you remember the memorable year when our community established this park? (Bạn có nhớ năm đáng nhớ khi cộng đồng chúng ta lập ra công viên này không?)"
+        },
+        12: {
+            title: "Verb Patterns: Verb + to-infinitive / Verb + V-ing (Động từ đi kèm To-V và V-ing)",
+            sections: [
+                { subtitle: "1. Nhóm động từ bắt buộc + To-Infinitive (To V)", text: "Diễn tả dự định, quyết định, mong muốn: <b>decide</b> (quyết định), <b>promise</b> (hứa), <b>plan</b> (lên kế hoạch), <b>want</b> (muốn), <b>offer</b> (đề nghị)." },
+                { subtitle: "2. Nhóm động từ bắt buộc + Gerund (V-ing)", text: "Diễn tả hành động đang cân nhắc, né tránh: <b>avoid</b> (tránh), <b>mind</b> (ngại/phiền), <b>postpone / delay</b> (trì hoãn), <b>consider</b> (xem xét), <b>suggest</b> (gợi ý)." }
+            ],
+            eg: "• She decided to pursue a difficult career in software engineering because it is well-paid. (Cô ấy đã quyết định theo đuổi một sự nghiệp khó khăn trong ngành kỹ sư phần mềm bởi vì nó được trả lương cao.)<br>• You should avoid choosing repetitive tasks if you want a rewarding job. (Bạn nên tránh chọn các công việc lặp đi lặp lại nếu muốn một công việc xứng đáng.)"
+        }
+    }
+};
+
+const unitColors = [
+    {border: "border-cyan-500/20", hover: "hover:shadow-cyan-500/20 hover:border-cyan-400", text: "text-cyan-400"},
+    {border: "border-emerald-500/20", hover: "hover:shadow-emerald-500/20 hover:border-emerald-400", text: "text-emerald-400"},
+    {border: "border-purple-500/20", hover: "hover:shadow-purple-500/20 hover:border-purple-400", text: "text-purple-400"},
+    {border: "border-amber-500/20", hover: "hover:shadow-amber-500/20 hover:border-amber-400", text: "text-amber-400"},
+    {border: "border-rose-500/20", hover: "hover:shadow-rose-500/20 hover:border-rose-400", text: "text-rose-400"},
+    {border: "border-indigo-500/20", hover: "hover:shadow-indigo-500/20 hover:border-indigo-400", text: "text-indigo-400"},
+    {border: "border-fuchsia-500/20", hover: "hover:shadow-fuchsia-500/20 hover:border-fuchsia-400", text: "text-fuchsia-400"},
+    {border: "border-yellow-500/20", hover: "hover:shadow-yellow-500/20 hover:border-yellow-400", text: "text-yellow-400"},
+    {border: "border-orange-500/20", hover: "hover:shadow-orange-500/20 hover:border-orange-400", text: "text-orange-400"},
+    {border: "border-teal-500/20", hover: "hover:shadow-teal-500/20 hover:border-teal-400", text: "text-teal-400"},
+    {border: "border-sky-500/20", hover: "hover:shadow-sky-500/20 hover:border-sky-400", text: "text-sky-400"},
+    {border: "border-violet-500/20", hover: "hover:shadow-violet-500/20 hover:border-violet-400", text: "text-violet-400"}
+];
+
+const vocabularyData = {
+    8: {
+        unit1: [
+            {word:"balance", meaning:"sự thăng bằng, sự cân bằng"}, {word:"bracelet", meaning:"vòng đeo tay"},
+            {word:"crazy", meaning:"rất thích, quá say mê"}, {word:"cruel", meaning:"độc ác"},
+            {word:"detest", meaning:"căm ghét"}, {word:"DIY", meaning:"hoạt động tự làm ra, sửa chữa đồ vật"},
+            {word:"fancy", meaning:"mến, thích"}, {word:"fold", meaning:"gấp, gập"},
+            {word:"fond", meaning:"mến, thích"}, {word:"keen", meaning:"say mê, ham thích"},
+            {word:"keep in touch", meaning:"giữ liên lạc (với ai)"}, {word:"kit", meaning:"bộ đồ nghề"},
+            {word:"leisure", meaning:"thời gian rảnh rỗi"}, {word:"message", meaning:"gửi tin nhắn"},
+            {word:"muscle", meaning:"cơ bắp"}, {word:"origami", meaning:"nghệ thuật gấp giấy Nhật Bản"},
+            {word:"outdoors", meaning:"ngoài trời"}, {word:"prefer", meaning:"thích hơn"},
+            {word:"puzzle", meaning:"trò chơi câu đố / giải đố"}, {word:"resort", meaning:"khu nghỉ dưỡng"},
+            {word:"snowboarding", meaning:"trượt tuyết bằng ván"}, {word:"stay in shape", meaning:"giữ dáng"}
+        ],
+        unit2: [
+            {word:"catch", meaning:"đánh được, câu được (cá)"}, {word:"cattle", meaning:"gia súc"},
+            {word:"combine harvester", meaning:"máy gặt đập liên hợp"}, {word:"crop", meaning:"vụ mùa"},
+            {word:"cultivate", meaning:"trồng trọt"}, {word:"dry", meaning:"phơi khô, sấy khô"},
+            {word:"feed", meaning:"cho ăn"}, {word:"ferry", meaning:"phà"},
+            {word:"harvest", meaning:"vụ thu hoạch, gặt hái"}, {word:"herd", meaning:"chăn giữ vật nuôi"},
+            {word:"hospitable", meaning:"mến khách, hiếu khách"}, {word:"lighthouse", meaning:"đèn biển, hải đăng"},
+            {word:"load", meaning:"chất, chở"}, {word:"milk", meaning:"vắt sữa"},
+            {word:"orchard", meaning:"vườn cây ăn quả"}, {word:"paddy field", meaning:"ruộng lúa"},
+            {word:"picturesque", meaning:"đẹp, hấp dẫn (phong cảnh)"}, {word:"plough", meaning:"cày (thửa ruộng)"},
+            {word:"speciality", meaning:"đặc sản"}
+        ],
+        unit3: [
+            {word:"account", meaning:"tài khoản"}, {word:"browse", meaning:"đọc lướt, tìm (trên mạng)"},
+            {word:"bully", meaning:"bắt nạt"}, {word:"bullying", meaning:"sự bắt nạt"},
+            {word:"concentrate", meaning:"tập trung (vào)"}, {word:"connect", meaning:"kết nối"},
+            {word:"craft", meaning:"thủ công"}, {word:"enjoyable", meaning:"thú vị, gây hứng thú"},
+            {word:"expectation", meaning:"sự mong chờ, kì vọng"}, {word:"focused", meaning:"chuyên tâm, tập trung"},
+            {word:"forum", meaning:"diễn đàn"}, {word:"log (on to)", meaning:"đăng nhập"},
+            {word:"mature", meaning:"chín chắn, trưởng thành"}, {word:"media", meaning:"truyền thông"},
+            {word:"midterm", meaning:"giữa kì"}, {word:"notification", meaning:"sự thông báo"},
+            {word:"peer", meaning:"người ngang hàng, bạn đồng lứa"}, {word:"pressure", meaning:"áp lực"},
+            {word:"schoolwork", meaning:"bài làm trên lớp"}, {word:"session", meaning:"tiết học"},
+            {word:"stress", meaning:"căng thẳng"}, {word:"stressful", meaning:"căng thẳng, tạo áp lực"},
+            {word:"upload", meaning:"tải lên"}
+        ],
+        unit4: [
+            {word:"communal house", meaning:"nhà rông, nhà sinh hoạt cộng đồng"}, {word:"costume", meaning:"trang phục"},
+            {word:"crop", meaning:"vụ mùa, vụ trồng trọt"}, {word:"ethnic (group)", meaning:"(nhóm) dân tộc"},
+            {word:"feature", meaning:"nét, đặc điểm"}, {word:"flute", meaning:"cái sáo (nhạc cụ)"},
+            {word:"folk", meaning:"thuộc về dân gian, truyền thống"}, {word:"gong", meaning:"cái cồng, cái chiêng"},
+            {word:"harvest", meaning:"vụ mùa"}, {word:"highland", meaning:"vùng cao nguyên"},
+            {word:"livestock", meaning:"gia súc"}, {word:"minority", meaning:"dân tộc thiểu số"},
+            {word:"overlook", meaning:"nhìn ra, đối diện"}, {word:"post", meaning:"cột"},
+            {word:"raise", meaning:"chăn nuôi"}, {word:"soil", meaning:"đất trồng"},
+            {word:"staircase", meaning:"cầu thang bộ"}, {word:"statue", meaning:"tượng"},
+            {word:"stilt house", meaning:"nhà sàn"}, {word:"terraced", meaning:"có hình bậc thang"},
+            {word:"weave", meaning:"dệt, đan, kết lại"}, {word:"wooden", meaning:"bằng gỗ"}
+        ],
+        unit5: [
+            {word:"acrobatics", meaning:"xiếc, các động tác nhào lộn"}, {word:"admire", meaning:"khâm phục, ngưỡng mộ"},
+            {word:"bad spirit", meaning:"điều xấu xa, tà ma"}, {word:"bamboo pole", meaning:"cây nêu"},
+            {word:"carp", meaning:"con cá chép"}, {word:"coastal", meaning:"thuộc miền ven biển"},
+            {word:"ceremony", meaning:"nghi thức, nghi lễ"}, {word:"chase away", meaning:"xua đuổi"},
+            {word:"contestant", meaning:"thí sinh, người thi đấu"}, {word:"decorative", meaning:"có tính trang trí"},
+            {word:"family bonding", meaning:"sự gắn kết tình cảm gia đình"}, {word:"family reunion", meaning:"cuộc sum họp gia đình"},
+            {word:"festival goer", meaning:"người đi xem lễ hội"}, {word:"lantern", meaning:"đèn lồng"},
+            {word:"longevity", meaning:"sự sống lâu, tuổi thọ"}, {word:"martial arts", meaning:"võ thuật"},
+            {word:"monk", meaning:"nhà sư"}, {word:"offering", meaning:"đồ thờ cúng"},
+            {word:"ornamental tree", meaning:"cây cảnh"}, {word:"pray", meaning:"cầu nguyện, lễ bái"},
+            {word:"release", meaning:"thả"}, {word:"table manners", meaning:"phép tắc ăn uống"},
+            {word:"worship", meaning:"thờ phụng, tôn kính"}, {word:"young rice", meaning:"cốm"}
+        ],
+        unit6: [
+            {word:"dogsled", meaning:"xe trượt tuyết chó kéo"}, {word:"experience", meaning:"kinh nghiệm, trải nghiệm"},
+            {word:"greet", meaning:"chào, chào hỏi"}, {word:"greeting", meaning:"lời chào"},
+            {word:"habit", meaning:"thói quen"}, {word:"in the habit of", meaning:"có thói quen làm gì"},
+            {word:"hurry", meaning:"vội vàng"}, {word:"in a hurry", meaning:"đang vội"},
+            {word:"igloo", meaning:"lều tuyết"}, {word:"impact", meaning:"sự ảnh hưởng"},
+            {word:"independent", meaning:"độc lập"}, {word:"interact", meaning:"tương tác"},
+            {word:"interaction", meaning:"sự tương tác"}, {word:"lifestyle", meaning:"lối sống"},
+            {word:"make craft", meaning:"làm hàng thủ công"}, {word:"maintain", meaning:"duy trì, gìn giữ"},
+            {word:"musher", meaning:"người điều khiển xe trượt tuyết chó kéo"}, {word:"nomadic", meaning:"du mục"},
+            {word:"offline", meaning:"trực tiếp"}, {word:"online", meaning:"trực tuyến"},
+            {word:"online learning", meaning:"việc học trực tuyến"}, {word:"revive", meaning:"làm sống lại, hồi sinh"},
+            {word:"serve", meaning:"phục vụ"}, {word:"staple", meaning:"cơ bản, chủ yếu"},
+            {word:"street food", meaning:"thức ăn đường phố"}, {word:"tribal", meaning:"thuộc bộ tộc"}
+        ],
+        unit7: [
+            {word:"carbon dioxide", meaning:"đi ô xít các bon"}, {word:"carbon footprint", meaning:"dấu chân cacbon"},
+            {word:"coral", meaning:"san hô"}, {word:"dugong", meaning:"con cá cúi, bò biển"},
+            {word:"ecosystem", meaning:"hệ sinh thái"}, {word:"endangered species", meaning:"loài nguy cơ tuyệt chủng"},
+            {word:"extinction", meaning:"sự tuyệt chủng, tuyệt diệt"}, {word:"habitat", meaning:"môi trường sống"},
+            {word:"oxygen", meaning:"khí ô-xi"}, {word:"participate", meaning:"tham gia"},
+            {word:"product", meaning:"sản phẩm"}, {word:"protect", meaning:"bảo vệ"},
+            {word:"release", meaning:"thải ra, làm thoát ra"}, {word:"resident", meaning:"người dân, dân cư"},
+            {word:"single-use", meaning:"dễ sử dụng một lần"}, {word:"species", meaning:"giống, loài động thực vật"},
+            {word:"substance", meaning:"chất"}, {word:"toxic", meaning:"độc hại"}
+        ],
+        unit8: [
+            {word:"access", meaning:"nguồn để tiếp cận, truy cập"}, {word:"addicted", meaning:"say mê, nghiện"},
+            {word:"advertisement", meaning:"quảng cáo"}, {word:"bargain", meaning:"mặc cả"},
+            {word:"complaint", meaning:"lời phàn nàn / khiếu nại"}, {word:"convenience (store)", meaning:"(cửa hàng) tiện ích"},
+            {word:"customer", meaning:"khách hàng"}, {word:"discount (shop)", meaning:"(cửa hàng) hạ giá"},
+            {word:"display", meaning:"sự trưng bày, bày biện"}, {word:"dollar store", meaning:"cửa hàng đồng giá"},
+            {word:"fair", meaning:"hội chợ"}, {word:"farmers' market", meaning:"chợ nông sản"},
+            {word:"goods", meaning:"hàng hóa"}, {word:"home-grown", meaning:"tự trồng"},
+            {word:"home-made", meaning:"tự làm"}, {word:"item", meaning:"một món hàng"},
+            {word:"on sale", meaning:"đang (được bán) hạ giá"}, {word:"open-air market", meaning:"chợ họp ngoài trời"},
+            {word:"price tag", meaning:"nhãn ghi giá một mặt hàng"}
+        ],
+        unit9: [
+            {word:"authority", meaning:"chính quyền"}, {word:"damage", meaning:"thiệt hại, gây tổn hại"},
+            {word:"destroy", meaning:"phá hủy"}, {word:"disaster", meaning:"thảm họa"},
+            {word:"earthquake", meaning:"trận động đất"}, {word:"emergency kit", meaning:"bộ dụng cụ khẩn cấp"},
+            {word:"erupt", meaning:"phun trào"}, {word:"Fahrenheit", meaning:"độ F (đo nhiệt độ)"},
+            {word:"funnel", meaning:"cái phễu"}, {word:"landslide", meaning:"vụ sạt lở"},
+            {word:"liquid", meaning:"chất lỏng"}, {word:"predict", meaning:"dự đoán"},
+            {word:"pretty", meaning:"khá là"}, {word:"property", meaning:"của cải, nhà cửa"},
+            {word:"pull up", meaning:"kéo lên, nhổ lên"}, {word:"rescue worker", meaning:"nhân viên cứu hộ"},
+            {word:"Richter scale", meaning:"độ Richter"}, {word:"shake", meaning:"rung, lắc"},
+            {word:"storm", meaning:"bão"}, {word:"suddenly", meaning:"đột nhiên, bỗng nhiên"},
+            {word:"tornado", meaning:"lốc xoáy"}, {word:"tremble", meaning:"rung lắc"},
+            {word:"tsunami", meaning:"trận sóng thần"}, {word:"victim", meaning:"nạn nhân"},
+            {word:"volcanic", meaning:"thuộc / gây ra bởi núi lửa"}, {word:"warn", meaning:"cảnh báo"}
+        ],
+        unit10: [
+            {word:"account", meaning:"tài khoản mạng xã hội"}, {word:"advanced", meaning:"tiên tiến"},
+            {word:"carrier pigeon", meaning:"bồ câu đưa thư"}, {word:"charge", meaning:"nạp, sạc (pin)"},
+            {word:"emoji", meaning:"biểu tượng cảm xúc"}, {word:"holography", meaning:"giao tiếp ảnh 3 chiều"},
+            {word:"instantly", meaning:"ngay lập tức"}, {word:"Internet connection", meaning:"kết nối mạng"},
+            {word:"language barrier", meaning:"rào cản ngôn ngữ"}, {word:"live", meaning:"phát sóng trực tiếp"},
+            {word:"smartphone", meaning:"điện thoại thông minh"}, {word:"social network", meaning:"mạng xã hội"},
+            {word:"tablet", meaning:"máy tính bảng"}, {word:"telepathy", meaning:"thần giao cách cảm"},
+            {word:"text", meaning:"nhắn tin, văn bản"}, {word:"thought", meaning:"ý nghĩ"},
+            {word:"translation machine", meaning:"máy dịch thuật"}, {word:"transmit", meaning:"truyền, chuyển giao"},
+            {word:"video conference", meaning:"cuộc họp trực tuyến"}, {word:"voice message", meaning:"tin nhắn thoại"},
+            {word:"webcam", meaning:"thiết thiết bị ghi hình"}, {word:"zoom (in / out)", meaning:"phóng to, thu nhỏ"}
+        ],
+        unit11: [
+            {word:"application", meaning:"ứng dụng"}, {word:"attendance", meaning:"sự có mặt, sĩ số"},
+            {word:"biometric", meaning:"thuộc về sinh trắc"}, {word:"breakout room", meaning:"phòng học nhỏ, chia nhóm"},
+            {word:"cheating", meaning:"sự lừa dối, gian lận"}, {word:"complain", meaning:"phàn nàn, khiếu nại"},
+            {word:"contact lens", meaning:"kính áp tròng"}, {word:"convenient", meaning:"thuận tiện, tiện lợi"},
+            {word:"develop", meaning:"phát triển, khai triển"}, {word:"digital", meaning:"số, kĩ thuật số"},
+            {word:"discover", meaning:"phát hiện, khám phá"}, {word:"epidemic", meaning:"dịch bệnh"},
+            {word:"experiment", meaning:"thí nghiệm"}, {word:"eye-tracking", meaning:"theo dõi mắt"},
+            {word:"face to face", meaning:"trực tiếp, mặt đối mặt"}, {word:"feedback", meaning:"ý kiến phản hồi"},
+            {word:"fingerprint", meaning:"(dấu) vân tay"}, {word:"invent", meaning:"phát minh"},
+            {word:"invention", meaning:"sự phát minh, sáng chế"}, {word:"mark", meaning:"chấm điểm"},
+            {word:"platform", meaning:"nền tảng"}, {word:"recognition", meaning:"sự nhận biết, sự công nhận"},
+            {word:"scanner", meaning:"máy quét"}, {word:"science", meaning:"khoa học"},
+            {word:"screen", meaning:"màn hình, màn chiếu"}, {word:"solution", meaning:"giải pháp, đáp án"},
+            {word:"technology", meaning:"công nghệ"}, {word:"truancy", meaning:"trốn học, nghỉ không phép"}
+        ],
+        unit12: [
+            {word:"alien", meaning:"người ngoài hành tinh"}, {word:"commander", meaning:"người chỉ huy, người cầm đầu"},
+            {word:"crater", meaning:"miệng núi lửa"}, {word:"creature", meaning:"sinh vật, loài vật"},
+            {word:"galaxy", meaning:"thiên hà"}, {word:"gravity", meaning:"trọng lực, lực hút"},
+            {word:"habitable", meaning:"có thể ở được"}, {word:"Jupiter", meaning:"sao Mộc"},
+            {word:"Mars", meaning:"sao Hỏa"}, {word:"Mercury", meaning:"sao Thủy"},
+            {word:"Neptune", meaning:"sao Hải Vương"}, {word:"oppose", meaning:"chiến đấu, đánh lại ai"},
+            {word:"possibility", meaning:"khả năng, sự có thể"}, {word:"promising", meaning:"đầy hứa hẹn, nhiều triển vọng"},
+            {word:"rocket", meaning:"tàu vũ trụ con thoi"}, {word:"Saturn", meaning:"sao Thổ"},
+            {word:"telescope", meaning:"kính thiên văn"}, {word:"trace", meaning:"dấu vết, vết tích"},
+            {word:"UFO", meaning:"vật thể bay không xác định"}, {word:"Uranus", meaning:"sao Thiên Vương"},
+            {word:"Venus", meaning:"sao Kim"}
+        ]
+    },
+    9: {
+        unit1: [
+            {word:"artisan", meaning:"thợ làm nghề thủ công"}, {word:"community", meaning:"cộng đồng"},
+            {word:"community helper", meaning:"người phục vụ cộng đồng"}, {word:"craft village", meaning:"làng nghề thủ công"},
+            {word:"cut down on", meaning:"cắt giảm"}, {word:"delivery person", meaning:"nhân viên giao hàng"},
+            {word:"electrician", meaning:"thợ điện"}, {word:"facilities", meaning:"cơ sở vật chất"},
+            {word:"firefighter", meaning:"lính cứu hoả"}, {word:"fragrance", meaning:"hương thơm"},
+            {word:"function", meaning:"chức năng"}, {word:"garbage collector", meaning:"nhân viên dọn vệ sinh"},
+            {word:"get on with", meaning:"có quan hệ tốt với"}, {word:"hand down", meaning:"truyền lại"},
+            {word:"handicraft", meaning:"sản phẩm thủ công"}, {word:"look around", meaning:"ngắm nghía xung quanh"},
+            {word:"original", meaning:"nguyên bản"}, {word:"pass down", meaning:"truyền lại"},
+            {word:"police officer", meaning:"công an"}, {word:"pottery", meaning:"đồ gốm"},
+            {word:"preserve", meaning:"bảo tồn"}, {word:"run out of", meaning:"hết, cạn kiệt"},
+            {word:"speciality", meaning:"đặc sản"}, {word:"suburb", meaning:"vùng ngoại ô"},
+            {word:"tourist attraction", meaning:"điểm du lịch"}
+        ],
+        unit2: [
+            {word:"bustling", meaning:"hối hả, nhộn nhịp, náo nhiệt"}, {word:"carry out", meaning:"tiến hành nghiên cứu, nhiệm vụ"},
+            {word:"come down with", meaning:"bị ốm (vì bệnh gì)"}, {word:"concrete jungle", meaning:"rừng bê tông (khu nhiều nhà cao tầng)"},
+            {word:"congested", meaning:"tắc nghẽn (giao thông)"}, {word:"construction site", meaning:"công trường xây dựng"},
+            {word:"downtown", meaning:"khu trung tâm thành phố"}, {word:"get around", meaning:"di chuyển từ nơi này đến nơi khác"},
+            {word:"hang out with", meaning:"đi chơi (cùng ai)"}, {word:"hygiene", meaning:"vệ sinh, vấn đề vệ sinh"},
+            {word:"itchy", meaning:"ngứa, gây ngứa"}, {word:"leftover", meaning:"thức ăn thừa"},
+            {word:"liveable", meaning:"đáng sống"}, {word:"metro", meaning:"hệ thống tàu điện ngầm"},
+            {word:"pricey", meaning:"đắt đỏ"}, {word:"process", meaning:"xử lí"},
+            {word:"public amenities", meaning:"những tiện ích công cộng"}, {word:"rush hour", meaning:"giờ cao điểm"},
+            {word:"sky train", meaning:"tàu điện trên không"}, {word:"tram", meaning:"xe điện"},
+            {word:"underground", meaning:"hệ thống tàu điện ngầm"}
+        ],
+        unit3: [
+            {word:"accomplish", meaning:"hoàn thành, đạt được"}, {word:"additional", meaning:"thêm, thêm vào"},
+            {word:"anxiety", meaning:"nỗi lo, sự lo lắng"}, {word:"appropriately", meaning:"phù hợp, thích đáng"},
+            {word:"assignment", meaning:"nhiệm vụ, bài tập lớn"}, {word:"counsellor", meaning:"cố vấn, người tư vấn"},
+            {word:"deadline", meaning:"thời hạn cuối cùng, hạn cuối"}, {word:"distraction", meaning:"điều làm sao lãng"},
+            {word:"due date", meaning:"hạn chót hoàn thành"}, {word:"fattening", meaning:"gây béo phì"},
+            {word:"mental", meaning:"(thuộc) tinh thần, trí óc"}, {word:"minimise", meaning:"giảm đến mức tối thiểu"},
+            {word:"mood", meaning:"tâm trạng"}, {word:"optimistic", meaning:"lạc quan"},
+            {word:"physical", meaning:"(thuộc) cơ thể, thân thể"}, {word:"priority", meaning:"sự ưu tiên"},
+            {word:"stressed out", meaning:"căng thẳng"}, {word:"well-balanced", meaning:"cân bằng, đúng mực"}
+        ],
+        unit4: [
+            {word:"ancient", meaning:"cổ đại, lâu đời"}, {word:"anniversary", meaning:"ngày kỉ niệm, lễ kỉ niệm"},
+            {word:"barefoot", meaning:"chân trần"}, {word:"basic", meaning:"cơ bản"},
+            {word:"castle", meaning:"lâu đài"}, {word:"communal", meaning:"dùng chung, thuộc cộng đồng"},
+            {word:"complex", meaning:"khu phức hợp, quần thể"}, {word:"deep-rooted", meaning:"lâu đời, ăn sâu bén rễ"},
+            {word:"face to face", meaning:"trực tiếp, trực diện"}, {word:"fish and chips", meaning:"món cá và khoai tây rán"},
+            {word:"found", meaning:"thành lập"}, {word:"generation", meaning:"thế hệ"},
+            {word:"monument", meaning:"tượng đài"}, {word:"observe", meaning:"duy trì, tuân theo"},
+            {word:"occupied", meaning:"có người ở"}, {word:"occupy", meaning:"chiếm giữ"},
+            {word:"promote", meaning:"thúc đẩy"}, {word:"recognise", meaning:"công nhận"},
+            {word:"religious", meaning:"(thuộc) tôn giáo"}, {word:"structure", meaning:"cấu trúc"},
+            {word:"takeaway", meaning:"đồ ăn bán sẵn mang về"}
+        ],
+        unit5: [
+            {word:"amazing", meaning:"ngạc nhiên mức đáng ngưỡng mộ"}, {word:"army-like", meaning:"như trong quân đội"},
+            {word:"brilliant", meaning:"rất ấn tượng, thông minh"}, {word:"campus", meaning:"khuôn viên trường học"},
+            {word:"confidence", meaning:"niềm tin, sự tự tin"}, {word:"coral reef", meaning:"rặng san hô"},
+            {word:"eco-tour", meaning:"du lịch sinh thái"}, {word:"embarrassing", meaning:"làm ai bối rối, ngượng ngùng"},
+            {word:"exhilarating", meaning:"đầy phấn khích"}, {word:"experience", meaning:"sự trải nghiệm"},
+            {word:"explore", meaning:"khám phá, tìm tòi"}, {word:"fauna", meaning:"tất cả động vật khu vực"},
+            {word:"flora", meaning:"tất cả thực vật khu vực"}, {word:"lack", meaning:"thiếu"},
+            {word:"learn by rote", meaning:"học vẹt"}, {word:"memorable", meaning:"đáng nhớ"},
+            {word:"performance", meaning:"buổi biểu diễn"}, {word:"seabed", meaning:"đáy biển"},
+            {word:"snorkelling", meaning:"môn lặn có ống thở"}, {word:"theme", meaning:"chủ đề, đề tài"},
+            {word:"thrilling", meaning:"rất phấn khích và vui"}, {word:"touching", meaning:"gây xúc động"},
+            {word:"tribal dance", meaning:"điệu múa của bộ tộc"}, {word:"unpleasant", meaning:"không thoải mái, không vui"}
+        ],
+        unit6: [
+            {word:"democratic", meaning:"thuộc dân chủ"}, {word:"dependent", meaning:"lệ thuộc vào"},
+            {word:"dye", meaning:"nhuộm"}, {word:"extended", meaning:"nhiều thế hệ (gia đình đại gia đình)"},
+            {word:"family-oriented", meaning:"hướng về, coi trọng gia đình"}, {word:"gap", meaning:"khoảng cách"},
+            {word:"generation", meaning:"thế hệ"}, {word:"household", meaning:"hộ gia đình"},
+            {word:"lifestyle", meaning:"lối sống"}, {word:"memorise", meaning:"ghi nhớ"},
+            {word:"monk", meaning:"nhà sư"}, {word:"nuclear", meaning:"hai thế hệ (gia đình nhỏ)"},
+            {word:"opportunity", meaning:"cơ hội"}, {word:"popularity", meaning:"sự phổ biến"},
+            {word:"privacy", meaning:"sự riêng tư"}, {word:"promise", meaning:"lời hứa, hứa"},
+            {word:"pursue", meaning:"theo đuổi"}, {word:"replace", meaning:"thay thế"},
+            {word:"take notes", meaning:"ghi chép"}, {word:"trend", meaning:"xu hướng"},
+            {word:"western", meaning:"thuộc phương Tây"}
+        ],
+        unit7: [
+            {word:"access", meaning:"tiếp cận, đến được"}, {word:"annual", meaning:"(xảy ra) hằng năm"},
+            {word:"biodiversity", meaning:"sự đa dạng sinh học"}, {word:"coral", meaning:"san hô"},
+            {word:"crazy", meaning:"thích mê (về cái gì)"}, {word:"destination", meaning:"điểm đến"},
+            {word:"ecosystem", meaning:"hệ sinh thái"}, {word:"feature", meaning:"đặc điểm"},
+            {word:"locate", meaning:"định vị, đặt ở"}, {word:"location", meaning:"địa điểm, nơi chốn"},
+            {word:"majestic", meaning:"uy nghi, tráng lệ"}, {word:"occur", meaning:"xảy ra"},
+            {word:"paradise", meaning:"thien đường, nơi tuyệt đẹp"}, {word:"peak", meaning:"đỉnh, đỉnh núi"},
+            {word:"permission", meaning:"sự cho phép"}, {word:"permit", meaning:"cho phép"},
+            {word:"possess", meaning:"có, sở hữu"}, {word:"support", meaning:"ủng hộ, giúp đỡ"},
+            {word:"sustainable", meaning:"bền vững"}, {word:"travel destination", meaning:"điểm đến du lịch"},
+            {word:"urgent", meaning:"gấp, cấp bách"}
+        ],
+        unit8: [
+            {word:"agency", meaning:"hãng (du lịch)"}, {word:"agent", meaning:"nhân viên hãng"},
+            {word:"brochure", meaning:"quyển quảng cáo du lịch"}, {word:"domestic tourism", meaning:"du lịch trong nước"},
+            {word:"estimate", meaning:"ước tính"}, {word:"fixed", meaning:"cố định"},
+            {word:"food tourism", meaning:"du lịch ẩm thực"}, {word:"graveyard", meaning:"nghĩa địa"},
+            {word:"holidaymaker", meaning:"người đi nghỉ mát"}, {word:"homestay", meaning:"nhà trọ bản địa"},
+            {word:"hop-on hop-off", meaning:"tour xe buýt có thể lên xuống tùy ý"}, {word:"hunt", meaning:"săn tìm"},
+            {word:"itinerary", meaning:"lịch trình chuyến đi"}, {word:"loft", meaning:"gác mái"},
+            {word:"low season", meaning:"mùa du lịch vắng khách"}, {word:"online app", meaning:"ứng dụng trên mạng"},
+            {word:"package holiday", meaning:"kì nghỉ trọn gói"}, {word:"ruinous", meaning:"đổ nát"},
+            {word:"self-guided", meaning:"tự tổ chức, tự đi"}, {word:"shopping tourism", meaning:"du lịch mua sắm"},
+            {word:"smooth", meaning:"trôi chảy"}, {word:"wander", meaning:"dạo chơi thanh nhàn"},
+            {word:"world-famous", meaning:"nổi tiếng thế giới"}, {word:"work out", meaning:"soạn thảo, lên kế hoạch"}
+        ],
+        unit9: [
+            {word:"bilingual", meaning:"sử dụng được hai ngôn ngữ"}, {word:"borrowed word", meaning:"từ mượn"},
+            {word:"concentric", meaning:"đồng tâm"}, {word:"consist", meaning:"bao gồm"},
+            {word:"copy", meaning:"chép lại"}, {word:"establish", meaning:"thành lập"},
+            {word:"exchange student", meaning:"học sinh trao đổi"}, {word:"Expanding Circle", meaning:"vòng tròn mở rộng"},
+            {word:"first language", meaning:"ngôn ngữ thứ nhất"}, {word:"fluent", meaning:"trôi chảy; thành thạo"},
+            {word:"go over", meaning:"ôn tập lại"}, {word:"immigrant", meaning:"người nhập cư"},
+            {word:"Inner Circle", meaning:"vòng tròn bên trong"}, {word:"look up", meaning:"tra (từ điển)"},
+            {word:"mean", meaning:"nghĩa là"}, {word:"model", meaning:"mô hình"},
+            {word:"official language", meaning:"ngôn ngữ chính thức"}, {word:"Outer Circle", meaning:"vòng tròn bên ngoài"},
+            {word:"pick up", meaning:"học ngôn ngữ tự nhiên"}, {word:"propose", meaning:"đề xuất"},
+            {word:"second language", meaning:"ngôn ngữ thứ hai"}, {word:"standard", meaning:"chuẩn mực"},
+            {word:"translate", meaning:"dịch"}, {word:"variety", meaning:"biến thể"},
+            {word:"vocabulary", meaning:"từ vựng"}
+        ],
+        unit10: [
+            {word:"affect", meaning:"gây ảnh hưởng"}, {word:"appreciate", meaning:"đánh giá cao"},
+            {word:"climate change", meaning:"biến đổi khí hậu"}, {word:"droppings", meaning:"phân (động vật)"},
+            {word:"essential", meaning:"vô cùng quan trọng"}, {word:"ecological balance", meaning:"cân bằng sinh thái"},
+            {word:"fascinating", meaning:"rất thú vị và hấp dẫn"}, {word:"fertilizer", meaning:"phân bón"},
+            {word:"food chain", meaning:"chuỗi thức ăn"}, {word:"grassland", meaning:"khu vực đồng cỏ"},
+            {word:"habitat", meaning:"môi trường sống tự nhiên"}, {word:"harm", meaning:"làm hại"},
+            {word:"landform", meaning:"dạng địa hình"}, {word:"nature reserve", meaning:"khu bảo tồn thiên nhiên"},
+            {word:"observe", meaning:"quan sát, chú ý"}, {word:"orbit", meaning:"quay quanh quỹ đạo"},
+            {word:"outer space", meaning:"ngoài vũ trụ"}, {word:"pesticide", meaning:"thuốc diệt cỏ/sâu bọ"},
+            {word:"pole", meaning:"cực (bắc / nam)"}, {word:"preserve", meaning:"bảo tồn"},
+            {word:"threat", meaning:"nỗi đe dọa"}, {word:"vital", meaning:"quan trọng mức sống còn"}
+        ],
+        unit11: [
+            {word:"3D printer", meaning:"máy in 3D"}, {word:"aluminium", meaning:"nhôm"},
+            {word:"camcorder", meaning:"máy quay phim xách tay"}, {word:"cardboard", meaning:"bìa cứng, các tông"},
+            {word:"copper", meaning:"đồng"}, {word:"e-reader", meaning:"máy đọc sách điện tử"},
+            {word:"leaflet", meaning:"tờ rơi quảng cáo"}, {word:"plastic", meaning:"chất dẻo, nhựa"},
+            {word:"portable", meaning:"có thể mang theo, xách tay"}, {word:"portable music player", meaning:"máy nghe nhạc cầm tay"},
+            {word:"robotic vacuum cleaner", meaning:"robot hút bụi tự động"}, {word:"rubber", meaning:"cao su"},
+            {word:"self-portrait", meaning:"ảnh chân dung tự chụp"}, {word:"smartwatch", meaning:"đồng hồ thông minh"},
+            {word:"steel", meaning:"thép"}, {word:"stylish", meaning:"hợp thời trang, kiểu cách"},
+            {word:"suck", meaning:"hút"}, {word:"touchscreen", meaning:"màn hình cảm ứng"},
+            {word:"virtual", meaning:"ảo"}, {word:"window shade", meaning:"mành cửa sổ"},
+            {word:"wireless", meaning:"không dây, vô tuyến"}
+        ],
+        unit12: [
+            {word:"agriculture engineering", meaning:"ngành kĩ sư nông nghiệp"}, {word:"assembly worker", meaning:"công nhân dây chuyền"},
+            {word:"bartender", meaning:"thợ pha chế đồ uống"}, {word:"career", meaning:"sự nghiệp"},
+            {word:"cashier", meaning:"thu ngân"}, {word:"decisive", meaning:"quyết đoán"},
+            {word:"demanding", meaning:"(yêu cầu) khắt khe, phức tạp"}, {word:"fabric", meaning:"vải vóc"},
+            {word:"garment worker", meaning:"công nhân may"}, {word:"hand-eye coordination", meaning:"sự phối hợp tay và mắt"},
+            {word:"hands-on", meaning:"có tính thực tiễn, thực hành"}, {word:"inquiring", meaning:"ham học hỏi, tìm tòi"},
+            {word:"knowledgeable", meaning:"am hiểu, thông thạo"}, {word:"mechanic", meaning:"thợ sửa chữa"},
+            {word:"orientation", meaning:"sự định hướng"}, {word:"repetitive", meaning:"lặp đi lặp lại"},
+            {word:"rewarding", meaning:"bổ ích, xứng đáng"}, {word:"sew", meaning:"khâu, may vá"},
+            {word:"software engineer", meaning:"kĩ sư phần mềm"}, {word:"surgeon", meaning:"bác sĩ phẫu thuật"},
+            {word:"vocational", meaning:"thuộc về nghề nghiệp, hướng nghiệp"}, {word:"well-paid", meaning:"được trả lương cao"}
+        ]
+    }
+};
+
+function renderUnits() {
+    let grid = document.getElementById("unitGrid");
+    grid.innerHTML = "";
+    let titles = unitTitles[activeGrade];
+    
+    for (let i = 1; i <= 12; i++) {
+        let color = unitColors[i - 1];
+        let unitCode = "UNIT " + (i < 10 ? "0" + i : i);
+        let titleName = titles[i] || "Chưa cập nhật";
+        
+        let card = document.createElement("div");
+        card.className = `card bg-slate-800/60 border-2 ${color.border} rounded-2xl p-5 cursor-pointer smooth-transition shadow-lg ${color.hover} group flex flex-col justify-between min-h-[150px] h-auto`;
+        card.setAttribute("onclick", `selectUnit(${i})`);
+        
+        card.innerHTML = `
+            <div>
+                <span class="text-xs font-black tracking-widest ${color.text} block mb-1.5">${unitCode}</span>
+                <h2 class="text-base md:text-lg font-black text-white smooth-transition group-hover:${color.text} whitespace-normal break-words leading-snug">${titleName}</h2>
+            </div>
+            <div class="mt-4 pt-2 border-t border-slate-700/30 flex justify-between items-center gap-2">
+                <button onclick="viewAllVocab(event, ${i})" class="flex-1 py-1.5 bg-slate-900/80 hover:bg-slate-700 text-cyan-400 rounded-xl border border-slate-700/60 shadow text-xs font-bold text-center smooth-transition z-10 cursor-pointer">
+                    📑 Xem từ
+                </button>
+                <button onclick="viewGrammar(event, ${i})" class="flex-1 py-1.5 bg-slate-900/80 hover:bg-slate-700 text-emerald-400 rounded-xl border border-slate-700/60 shadow text-xs font-bold text-center smooth-transition z-10 cursor-pointer">
+                    📚 Ngữ pháp
+                </button>
+            </div>
+        `;
+        grid.appendChild(card);
+    }
+}
+
+function viewAllVocab(event, unit) {
+    if (event) event.stopPropagation();
+    AudioGame.playClick();
+    currentUnit = unit;
+    
+    let fullTitle = `LỚP ${activeGrade} - UNIT ${unit}: ${unitTitles[activeGrade][unit]}`;
+    document.getElementById("vocabViewTitle").innerText = fullTitle;
+    
+    let rawVocab = vocabularyData[activeGrade]["unit" + currentUnit] || [];
+    let tbody = document.getElementById("vocabTableBody");
+    tbody.innerHTML = "";
+    
+    if (rawVocab.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-slate-500 font-bold">Dữ liệu từ vựng trống!</td></tr>`;
+    } else {
+        rawVocab.forEach(item => {
+            let tr = document.createElement("tr");
+            tr.className = "hover:bg-slate-800/40 smooth-transition";
+            tr.innerHTML = `
+                <td class="p-4 pl-6 font-bold text-white flex items-center gap-2">
+                    <span>${item.word}</span>
+                    <button onclick="playAudio('${item.word}')" class="p-1.5 bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-cyan-400 rounded-lg border border-slate-700 smooth-transition text-xs flex items-center justify-center cursor-pointer shadow">🔊</button>
+                </td>
+                <td class="p-4 font-mono text-amber-400/90 text-sm tracking-wide">/.../</td>
+                <td class="p-4 pr-6 text-slate-300 font-medium">${item.meaning}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+    
+    hideAllSections();
+    document.getElementById("vocabView").style.display = "block";
+}
+
+// HÀM HIỂN THỊ NGỮ PHÁP CHUYÊN SÂU THEO BẢNG
+function viewGrammar(event, unit) {
+    if (event) event.stopPropagation();
+    AudioGame.playClick();
+    currentUnit = unit;
+    
+    let fullTitle = `LỚP ${activeGrade} - NGỮ PHÁP CHUYÊN SÂU UNIT ${unit}`;
+    document.getElementById("grammarViewTitle").innerText = fullTitle;
+    
+    let body = document.getElementById("grammarContentBody");
+    body.innerHTML = "";
+    
+    let grammarObj = grammarData[activeGrade]?.[currentUnit];
+    
+    if (!grammarObj) {
+        body.innerHTML = `<p class="text-center text-slate-500 font-bold py-6">Hệ thống đang cập nhật lý thuyết cho bài học này!</p>`;
+    } else {
+        let htmlContent = `
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-5 rounded-2xl shadow-md border border-emerald-500/30 mb-4">
+                <h3 class="text-xl md:text-2xl font-black text-white uppercase tracking-wide">💡 Chủ điểm: ${grammarObj.title}</h3>
+            </div>
+            <div class="space-y-4">
+        `;
+        
+        grammarObj.sections.forEach(sec => {
+            htmlContent += `
+                <div class="bg-slate-900/90 p-5 rounded-xl border border-slate-700/60 shadow-sm">
+                    <h4 class="text-emerald-400 font-extrabold text-base md:text-lg mb-2 tracking-wide">★ ${sec.subtitle}</h4>
+                    <p class="text-slate-300 leading-relaxed font-normal text-sm md:text-base">${sec.text}</p>
+                </div>
+            `;
+        });
+        
+        htmlContent += `
+                <div class="bg-amber-500/10 p-5 rounded-xl border-2 border-dashed border-amber-500/30 shadow-inner">
+                    <h4 class="text-xs font-black text-amber-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">🌟 Các ví dụ thực tế phân tích (Examples):</h4>
+                    <div class="text-white font-medium text-sm md:text-base space-y-2 leading-relaxed">
+                        ${grammarObj.eg}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        body.innerHTML = htmlContent;
+    }
+    
+    hideAllSections();
+    document.getElementById("grammarView").style.display = "block";
+}
+
+function switchGrade(grade) {
+    AudioGame.playClick();
+    activeGrade = grade;
+    let tab8 = document.getElementById("tabGrade8");
+    let tab9 = document.getElementById("tabGrade9");
+    let label = document.getElementById("currentGradeLabel");
+    
+    if (grade === 8) {
+        tab8.className = "flex-1 py-3 text-lg font-black rounded-xl smooth-transition bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg cursor-pointer";
+        tab9.className = "flex-1 py-3 text-lg font-black rounded-xl smooth-transition text-slate-400 hover:text-white cursor-pointer";
+        label.innerText = "LỚP 8";
+    } else {
+        tab9.className = "flex-1 py-3 text-lg font-black rounded-xl smooth-transition bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg cursor-pointer";
+        tab8.className = "flex-1 py-3 text-lg font-black rounded-xl smooth-transition text-slate-400 hover:text-white cursor-pointer";
+        label.innerText = "LỚP 9";
+    }
+    renderUnits();
+}
+
+function selectUnit(unit) {
+    AudioGame.playClick();
+    currentUnit = unit;
+    let fullTitle = `LỚP ${activeGrade} - UNIT ${unit}: ${unitTitles[activeGrade][unit]}`;
+    document.getElementById("unitTitle").innerText = fullTitle;
+    
+    hideAllSections();
+    document.getElementById("quiz").style.display = "block";
+    document.getElementById("modePanel").style.display = "block";
+    document.getElementById("playArea").style.display = "none";
+    document.getElementById("quizUtils").style.display = "none";
+    resetStats();
+}
+
+function startQuiz(selectedMode) {
+    AudioGame.playClick();
+    mode = selectedMode;
+    document.getElementById("modePanel").style.display = "none";
+    document.getElementById("playArea").style.display = "block";
+    document.getElementById("quizUtils").style.display = "flex";
+    
+    let rawVocab = vocabularyData[activeGrade]["unit" + currentUnit] || [];
+    if (rawVocab.length === 0) {
+        alert("Bộ từ vựng này đang trống!");
+        goHome();
+        return;
+    }
+    quiz = [...rawVocab].sort(() => Math.random() - 0.5);
+    resetStats();
+    startTimer();
+    showQuestion();
+}
+
+function playAudio(textToSpeak) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+
+function speakCurrentWord() {
+    let currentQuiz = quiz[current];
+    if (currentQuiz) playAudio(currentQuiz.word);
+}
+
+function showQuestion() {
+    isChecked = false;
+    if (current >= quiz.length) {
+        endQuiz();
+        return;
+    }
+    
+    let progressPercent = (current / quiz.length) * 100;
+    document.getElementById("bar").style.width = progressPercent + "%";
+    
+    let currentQuiz = quiz[current];
+    let speakBtn = document.getElementById("speakBtn");
+
+    if (mode === "en") {
+        document.getElementById("question").innerText = currentQuiz.word;
+        speakBtn.style.display = "inline-flex";
+    } else {
+        document.getElementById("question").innerText = currentQuiz.meaning;
+        speakBtn.style.display = "none";
+    }
+    
+    let inputEl = document.getElementById("answerInput");
+    inputEl.value = ""; inputEl.disabled = false;
+    
+    let duoFooter = document.getElementById("duoFooter");
+    let duoIcon = document.getElementById("duoIcon");
+    let duoStatusText = document.getElementById("duoStatusText");
+    let duoCorrectAnswer = document.getElementById("duoCorrectAnswer");
+    let duoActionBtn = document.getElementById("duoActionBtn");
+
+    duoFooter.className = "mt-8 -mx-6 -mb-2 md:-mx-10 p-6 md:px-10 py-6 bg-slate-900/90 rounded-b-[2.3rem] border-t border-slate-700/50 flex flex-col sm:flex-row justify-between items-center gap-4 transition-all duration-300";
+    duoIcon.className = "text-3xl hidden bg-white/20 p-2 rounded-full w-12 h-12 flex items-center justify-center shadow-md";
+    duoIcon.innerText = ""; duoStatusText.innerText = "";
+    duoStatusText.className = "font-black text-base md:text-lg tracking-wide text-slate-400";
+    duoCorrectAnswer.className = "text-sm mt-1 hidden"; duoCorrectAnswer.innerText = "";
+
+    duoActionBtn.disabled = true; duoActionBtn.innerText = "Kiểm tra";
+    duoActionBtn.className = "w-full sm:w-auto px-10 py-4 bg-slate-700 text-slate-500 font-black rounded-xl text-base tracking-wider transition-all duration-200 uppercase cursor-not-allowed border-b-4 border-slate-800";
+
+    if (mode === "en") {
+        setTimeout(() => { playAudio(currentQuiz.word); }, 300);
+    }
+    setTimeout(() => { inputEl.focus(); }, 50);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("answerInput").addEventListener("input", function() {
+        if (isChecked) return;
+        let duoActionBtn = document.getElementById("duoActionBtn");
+        if (this.value.trim() !== "") {
+            duoActionBtn.disabled = false;
+            duoActionBtn.className = "w-full sm:w-auto px-10 py-4 bg-gradient-to-b from-cyan-400 to-cyan-500 text-slate-950 font-black rounded-xl text-base tracking-wider btn-cyber cursor-pointer smooth-transition uppercase shadow-lg shadow-cyan-500/20 border-b-4 border-cyan-700";
+        } else {
+            duoActionBtn.disabled = true;
+            duoActionBtn.className = "w-full sm:w-auto px-10 py-4 bg-slate-700 text-slate-500 font-black rounded-xl text-base tracking-wider transition-all duration-200 uppercase cursor-not-allowed border-b-4 border-slate-800";
+        }
+    });
+});
+
+function handleDuoAction() {
+    if (!isChecked) {
+        if (document.getElementById("answerInput").value.trim() !== "") checkAnswer();
+    } else {
+        nextQuestion();
+    }
+}
+
+function checkAnswer() {
+    if(isChecked) return;
+
+    let userInput = document.getElementById("answerInput").value.trim().toLowerCase();
+    let currentQuiz = quiz[current];
+    
+    let duoFooter = document.getElementById("duoFooter");
+    let duoIcon = document.getElementById("duoIcon");
+    let duoStatusText = document.getElementById("duoStatusText");
+    let duoCorrectAnswer = document.getElementById("duoCorrectAnswer");
+    let duoActionBtn = document.getElementById("duoActionBtn");
+
+    isChecked = true;
+    document.getElementById("answerInput").disabled = true;
+
+    let isCorrect = false;
+    let correctAnswerText = "";
+
+    if (mode === "vi") {
+        let correctWord = currentQuiz.word.trim().toLowerCase();
+        if (userInput === correctWord) isCorrect = true;
+        correctAnswerText = currentQuiz.word;
+    } else {
+        let correctMeaning = currentQuiz.meaning.trim().toLowerCase();
+        if (userInput === correctMeaning || (correctMeaning.includes(userInput) && userInput.length >= 3)) isCorrect = true;
+        correctAnswerText = currentQuiz.meaning;
+    }
+
+    if (isCorrect) {
+        AudioGame.playCorrect(); 
+        duoFooter.className = "mt-8 -mx-6 -mb-2 md:-mx-10 p-6 md:px-10 py-6 bg-emerald-950/90 rounded-b-[2.3rem] border-t-4 border-emerald-500 flex flex-col sm:flex-row justify-between items-center gap-4 transition-all duration-300 animate-pop";
+        duoIcon.className = "text-2xl bg-emerald-500 text-slate-950 rounded-full w-12 h-12 flex items-center justify-center shadow-md font-bold";
+        duoIcon.innerText = "✓";
+        duoStatusText.innerText = "Chính xác! Làm tốt lắm.";
+        duoStatusText.className = "font-black text-lg tracking-wide text-emerald-400";
+        
+        duoActionBtn.innerText = "Tiếp tục ➔";
+        duoActionBtn.className = "w-full sm:w-auto px-10 py-4 bg-emerald-500 text-slate-950 font-black rounded-xl text-base tracking-wider btn-cyber cursor-pointer smooth-transition uppercase border-b-4 border-emerald-700 shadow-md";
+        
+        if (mode === "vi") playAudio(currentQuiz.word);
+        score++;
+        document.getElementById("score").innerText = score;
+    } else {
+        AudioGame.playWrong(); 
+        duoFooter.className = "mt-8 -mx-6 -mb-2 md:-mx-10 p-6 md:px-10 py-6 bg-rose-950/90 rounded-b-[2.3rem] border-t-4 border-rose-500 flex flex-col sm:flex-row justify-between items-center gap-4 transition-all duration-300 animate-shake";
+        duoIcon.className = "text-2xl bg-rose-500 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-md font-bold";
+        duoIcon.innerText = "✕";
+        duoStatusText.innerText = "Chưa chính xác rồi!";
+        duoStatusText.className = "font-black text-lg tracking-wide text-rose-400";
+        
+        duoCorrectAnswer.className = "text-sm mt-1 text-slate-300 flex items-center gap-2 font-medium";
+        duoCorrectAnswer.innerHTML = `Đáp án đúng: <b class="text-rose-300 underline font-black text-base tracking-wide">${correctAnswerText}</b> <button onclick="playAudio('${currentQuiz.word}')" class="ml-1 text-base hover:scale-125 smooth-transition cursor-pointer">🔊</button>`;
+        playAudio(currentQuiz.word);
+        
+        duoActionBtn.innerText = "Tiếp tục ➔";
+        duoActionBtn.className = "w-full sm:w-auto px-10 py-4 bg-rose-500 text-white font-black rounded-xl text-base tracking-wider btn-cyber cursor-pointer smooth-transition uppercase border-b-4 border-rose-700 shadow-md";
+    }
+}
+
+function nextQuestion() {
+    AudioGame.playClick();
+    current++;
+    showQuestion();
+}
+
+function showAnswer() {
+    AudioGame.playClick();
+    if(isChecked) return;
+    let currentQuiz = quiz[current];
+    let ans = mode === "vi" ? currentQuiz.word : currentQuiz.meaning;
+    let duoStatusText = document.getElementById("duoStatusText");
+    let duoCorrectAnswer = document.getElementById("duoCorrectAnswer");
+    
+    duoStatusText.innerText = "💡 Gợi ý hệ thống:";
+    duoStatusText.className = "font-bold text-sm tracking-wide text-cyan-400";
+    
+    if (mode === "vi") {
+        duoCorrectAnswer.className = "text-base font-black text-slate-200 mt-0.5 flex items-center gap-2";
+        duoCorrectAnswer.innerHTML = `${ans} <button onclick="playAudio('${currentQuiz.word}')" class="text-sm hover:scale-125 smooth-transition cursor-pointer">🔊</button>`;
+    } else {
+        duoCorrectAnswer.className = "text-base font-black text-slate-200 mt-0.5 block";
+        duoCorrectAnswer.innerText = ans;
+    }
+}
+
+function startTimer() {
+    clearInterval(timer);
+    second = 0;
+    timer = setInterval(() => {
+        second++;
+        let min = Math.floor(second / 60); let sec = second % 60;
+        document.getElementById("time").innerText = (min < 10 ? "0" + min : min) + ":" + (sec < 10 ? "0" + sec : sec);
+    }, 1000);
+}
+
+function resetStats() {
+    score = 0; current = 0;
+    document.getElementById("score").innerText = "0";
+    document.getElementById("time").innerText = "00:00";
+    document.getElementById("bar").style.width = "0%";
+}
+
+function endQuiz() {
+    clearInterval(timer);
+    hideAllSections();
+    document.getElementById("result").style.display = "block";
+    
+    let total = quiz.length; let wrong = total - score;
+    document.getElementById("totalQuestion").innerText = total;
+    document.getElementById("correct").innerText = score;
+    document.getElementById("wrong").innerText = wrong;
+    
+    let finalScore = ((score / total) * 10).toFixed(1);
+    document.getElementById("finalScore").innerText = finalScore;
+
+    if(finalScore >= 7) {
+        let duration = 3 * 1000; let end = Date.now() + duration;
+        (function frame() {
+            confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+            confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+            if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    }
+
+    if (chart) chart.destroy();
+    let ctx = document.getElementById('chart').getContext('2d');
+    chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Chính xác', 'Chưa đúng'],
+            datasets: [{
+                data: [score, wrong],
+                backgroundColor: ['#10b981', '#f43f5e'],
+                borderWidth: 4, borderColor: '#0f172a'
+            }]
+        },
+        options: { plugins: { legend: { display: false } }, cutout: '75%' }
+    });
+}
+
+function restartQuiz() {
+    AudioGame.playClick();
+    if (confirm("Bạn muốn thiết lập lại trận đấu này từ đầu chứ?")) startQuiz(mode);
+}
+
+function hideAllSections() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "none";
+    document.getElementById("vocabView").style.display = "none";
+    document.getElementById("grammarView").style.display = "none";
+}
+
+function goHome() {
+    AudioGame.playClick();
+    clearInterval(timer);
+    hideAllSections();
+    document.getElementById("home").style.display = "block";
+    renderUnits();
+}
+
+window.onload = function() {
+    renderUnits();
+};
+</script>
+</body>
+</html>
